@@ -1,0 +1,14 @@
+[Unit]
+Description=PeletCalc Web App
+After=network.target
+
+[Service]
+WorkingDirectory=/var/www/pelet
+ExecStart=/usr/bin/python3 /var/www/pelet/app.py
+Restart=always
+RestartSec=5
+User=root
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
